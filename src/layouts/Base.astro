@@ -91,6 +91,11 @@ const enHref = pairs?.en ? absoluteUrl(pairs.en, origin) : null;
           name: site.brand,
           url: absoluteUrl('/', origin),
           logo,
+          founder: {
+            '@type': 'Person',
+            name: site.founder,
+            url: 'https://github.com/bendylot',
+          },
           description: isEn
             ? 'Open-source BIM automation plugins for Autodesk Revit: classification, specifications, model checks and change control.'
             : site.description,

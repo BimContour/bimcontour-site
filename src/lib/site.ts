@@ -3,19 +3,20 @@ export const site = {
   title: 'BimContour — плагины для Revit',
   description:
     'Открытый набор плагинов для Autodesk Revit: коды классификатора, спецификации, проверка заполнения модели, ТЭП и контроль изменений.',
-  email: 'demo@example.com',
-  telegram: '@demo',
-  telegramUrl: 'https://example.com/',
-  phoneDisplay: '+7 000 000-00-00',
-  phoneHref: '+70000000000',
-  city: 'Demo',
+  founder: 'Bendylot',
+  email: 'tomlerconer777@gmail.com',
+  telegram: '@tomlerconer',
+  telegramUrl: 'https://t.me/tomlerconer',
+  phoneDisplay: '+7 912 642-63-36',
+  phoneHref: '+79126426336',
+  city: 'Москва',
   revitRange: '2022–2027',
   pluginsRepoUrl: 'https://github.com/BimContour/bimcontour-plugins',
   releasesUrl: 'https://github.com/BimContour/bimcontour-plugins/releases',
 } as const;
 
 export const bio =
-  'Демонстрационный набор открытых плагинов для Autodesk Revit: классификация, спецификации, проверка моделей и контроль изменений.';
+  'BimContour — открытый набор плагинов для Autodesk Revit: классификация, спецификации, проверка моделей и контроль изменений.';
 
 /** Даты редакций юридических документов. */
 export const legalUpdated = {

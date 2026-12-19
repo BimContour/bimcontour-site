@@ -4,7 +4,7 @@ Public static website for the BimContour open-source plugins for Autodesk Revit:
 <https://bimcontour.github.io/bimcontour-site/>.
 
 The site is a purely static Astro build. It presents the RU and EN plugin catalogue, plugin pages,
-demo contacts, an empty blog shell, and generic legal pages. The plugin catalogue,
+the developer-founder contacts, an empty blog shell, and generic legal pages. The plugin catalogue,
 releases and download link all lead to the
 [BimContour/bimcontour-plugins](https://github.com/BimContour/bimcontour-plugins) repository on
 GitHub. The site has no backend, no user data and no runtime data directory.
@@ -27,8 +27,8 @@ To add or change a plugin, edit the two catalogue files. A neutral screenshot na
 slug is optional and can be added under `src/assets/shots/`; plugin pages without one show a neutral
 demo frame. Every page is prerendered at build time.
 
-Contacts in `src/lib/site.ts` are demo placeholders (`demo@example.com`, `@demo`, a dummy phone and
-city) and must be replaced with real details before using the site as a public contact point.
+Contact details of Bendylot, developer and founder of BimContour, are configured in `src/lib/site.ts`
+(`founder`, `email`, Telegram, phone and city).
 
 ## Stack
 

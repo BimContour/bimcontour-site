@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a problem with the BimContour catalogue site.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please write in English.
+
+        Remove customer or project data, private screenshots, internal paths, secrets, and personal information before submitting.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or route
+      placeholder: "https://bimcontour.github.io/bimcontour-site/plugins/ or /en/plugins/"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome 131 on Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What went wrong?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots and additional context
+      description: Add sanitized screenshots or notes. Do not upload customer or project data.
+      render: text
+
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Data hygiene
+      options:
+        - label: I removed customer and project data, private screenshots, internal paths, secrets, and personal information from this report.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/urls';
+import { legalUpdated, site } from '../../lib/site';
+---
+
+<Base
+  title={`Personal Data Processing Policy — ${site.brand}`}
+  description="Personal data processing policy of the static BimContour website: data processed when you get in touch, purposes, retention and data subject rights."
+>
+  <section class="page">
+    <div class="container legal-doc">
+      <header class="legal-doc__head">
+        <h1 class="legal-doc__title">
+          Personal Data Processing Policy
+          <span class="legal-doc__subtitle">
+            of the {site.brand} website — an open catalogue of plugins for Autodesk Revit
+          </span>
+        </h1>
+        <p class="legal-doc__meta">Version dated {legalUpdated.en}.</p>
+        <p class="legal-doc__meta">
+          This is an English translation for information; in case of any discrepancy the Russian
+          version prevails.
+        </p>
+      </header>
+
+      <h2>1. General provisions</h2>
+
+      <p>
+        1.1. This Policy determines how personal data is processed on the {site.brand} website
+        (hereinafter — the “Website”) and the measures taken to keep it secure.
+      </p>
+      <p>
+        1.2. The Website is a static information resource: it has no forms or sections where a
+        visitor leaves personal data.
+      </p>
+      <p>
+        1.3. The Website does not set identification cookies and does not use analytics, advertising
+        counters or third-party trackers. See the <a href={withBase('/en/cookie')}>cookie policy</a> for details.
+      </p>
+      <p>
+        1.4. This Policy applies together with the
+        <a href={withBase('/en/consent')}>consent to the processing of personal data</a> and the
+        <a href={withBase('/en/consent-distribution')}>consent to the distribution of personal data</a>.
+      </p>
+      <p>
+        1.5. This Policy does not apply to third-party websites and services (GitHub, Telegram and
+        others) linked from the Website. Their data processing is governed by their own documents.
+      </p>
+
+      <h2>2. Data we process</h2>
+
+      <p>
+        2.1. The Website does not collect personal data. Data can reach the Website owner only when a
+        visitor chooses to get in touch using the public contact details:
+      </p>
+      <ul>
+        <li>name or alias;</li>
+        <li>email address, Telegram username or phone number;</li>
+        <li>the content of the message and any attachments provided voluntarily.</li>
+      </ul>
+      <p>
+        2.2. Technical request data (IP address, browser details, date and time, requested page) is
+        processed by the GitHub Pages hosting infrastructure. The Website owner has no access to these
+        logs and does not use them to identify visitors.
+      </p>
+      <p>
+        2.3. The Website owner does not process biometric data or special categories of personal
+        data. The Website is not intended for the targeted processing of data of persons under 18.
+      </p>
+
+      <h2>3. Purposes and legal grounds</h2>
+
+      <p>3.1. Data received through a message is processed for the following purposes:</p>
+      <ul>
+        <li>replying to a question or proposal;</li>
+        <li>clarifying a task and preparing a solution for a custom plugin;</li>
+        <li>maintaining correspondence about the enquiry.</li>
+      </ul>
+      <p>
+        3.2. The legal ground is the consent of the data subject, expressed by voluntarily sending a
+        message using the public contact details. The text of the consent is published on the
+        <a href={withBase('/en/consent')}>Consent to the Processing of Personal Data</a> page.
+      </p>
+      <p>3.3. The Website does not send advertising mailings.</p>
+
+      <h2>4. Processing and retention</h2>
+
+      <p>
+        4.1. Processing is limited to the purposes set out in section 3. Data is not sold or
+        transferred to third parties for advertising.
+      </p>
+      <p>
+        4.2. Correspondence is kept in the Website owner's mailbox, messenger or phone book for no
+        longer than needed to reply and fulfil the arrangements for the enquiry, or until consent is
+        withdrawn.
+      </p>
+      <p>
+        4.3. By sending a message through third-party services (email, Telegram, telephone), the
+        visitor agrees to the processing of data by those services under their own terms. The Website
+        owner does not control their infrastructure.
+      </p>
+      <p>
+        4.4. After the purpose of processing is achieved or consent is withdrawn, the data is deleted
+        within 30 calendar days unless the law requires further retention.
+      </p>
+
+      <h2>5. Rights of the data subject</h2>
+
+      <p>5.1. The data subject has the right to:</p>
+      <ul>
+        <li>obtain information about the processing of their data;</li>
+        <li>request the clarification, blocking or deletion of the data;</li>
+        <li>withdraw consent to processing;</li>
+        <li>appeal against the actions or inaction of the Website owner to a competent authority or a court.</li>
+      </ul>
+      <p>
+        5.2. Enquiries concerning data processing can be sent to
+        <a href={`mailto:${site.email}`}>{site.email}</a> or via Telegram
+        <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>. The Website owner replies within
+        the period established by law.
+      </p>
+
+      <h2>6. Security measures</h2>
+
+      <p>
+        6.1. The Website owner takes organisational and technical measures to protect data from
+        unauthorised access, alteration, disclosure and destruction. Data is transmitted over HTTPS.
+      </p>
+      <p>
+        6.2. The Website stores no credentials or payment data.
+      </p>
+
+      <h2>7. Changes to the Policy</h2>
+
+      <p>
+        7.1. The Website owner may amend this Policy. A new version is published on this page with the
+        date indicated.
+      </p>
+      <p>7.2. The Policy remains in force until a new version is adopted.</p>
+
+      <h2>8. Contacts</h2>
+
+      <div class="legal-doc__req">
+        <p><strong>Website owner:</strong> {site.brand}</p>
+        <p><strong>Website:</strong> an open catalogue of plugins for Autodesk Revit</p>
+        <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>
+          <strong>Telegram:</strong> <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+        </p>
+      </div>
+
+      <p class="legal-doc__back"><a href={withBase('/en')}>← Back to home</a></p>
+    </div>
+  </section>
+</Base>

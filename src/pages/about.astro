@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/urls';
+
+const target = withBase('/contacts');
+---
+
+<Base title="О сайте — BimContour" description="Информация о BimContour — на странице контактов." noindex>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
+  <section class="page">
+    <div class="container" style="text-align: center; max-width: 560px">
+      <span class="eyebrow">О сайте</span>
+      <h1>Переходим к контактам</h1>
+      <p class="section__lead">
+        Страница о BimContour и контактах теперь находится здесь.
+      </p>
+      <a class="btn btn--primary" href={target}>Открыть контакты</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/urls';
+import { legalUpdated, site } from '../../lib/site';
+---
+
+<Base
+  title={`Cookie Policy — ${site.brand}`}
+  description="Cookie policy of the static BimContour website: which cookies are set, how to manage them and what data the hosting processes."
+>
+  <section class="page">
+    <div class="container legal-doc">
+      <header class="legal-doc__head">
+        <h1 class="legal-doc__title">
+          Cookie Policy
+          <span class="legal-doc__subtitle">
+            of the {site.brand} website — an open catalogue of plugins for Autodesk Revit
+          </span>
+        </h1>
+        <p class="legal-doc__meta">Version dated {legalUpdated.en}.</p>
+        <p class="legal-doc__meta">
+          This document supplements the
+          <a href={withBase('/en/privacy')}>personal data processing policy</a>. This is an English translation
+          for information; in case of any discrepancy the Russian version prevails.
+        </p>
+      </header>
+
+      <h2>1. General provisions</h2>
+
+      <p>
+        1.1. This Policy describes the use of cookies and similar technologies on the {site.brand}
+        website (hereinafter — the “Website”).
+      </p>
+      <p>
+        1.2. The Website is a static information resource and is not intended to collect personal
+        data.
+      </p>
+
+      <h2>2. Which cookies are used</h2>
+
+      <p>
+        2.1. The Website sets no cookies of its own and does not use analytics or advertising
+        counters, pixels or third-party trackers.
+      </p>
+      <p>
+        2.2. The Website's scripts do not save anything in browser storage. Catalogue search and
+        filtering work only in browser memory until the page is closed.
+      </p>
+      <p>
+        2.3. GitHub Pages hosting may process technical HTTP request data (IP address, browser
+        details, date and time, requested page) in accordance with GitHub's policy. The Website owner
+        has no access to these logs and does not use them to identify visitors.
+      </p>
+      <p>
+        2.4. Following external links (GitHub, Telegram and others) takes place under the terms of
+        those services.
+      </p>
+
+      <h2>3. Managing cookies</h2>
+
+      <p>
+        3.1. Visitors can restrict or disable cookies in their browser settings and delete previously
+        stored data.
+      </p>
+      <p>
+        3.2. Since the Website does not use cookies, disabling them does not affect the catalogue or
+        plugin pages.
+      </p>
+      <p>
+        3.3. Cookie controls are described in the browser help: Microsoft Edge, Google Chrome,
+        Mozilla Firefox, Safari, Opera.
+      </p>
+
+      <h2>4. Changes to the Policy</h2>
+
+      <p>
+        4.1. If the technologies used change, the Website owner updates this Policy and publishes a
+        new version on this page with the date indicated.
+      </p>
+      <p>4.2. The Policy remains in force until a new version is adopted.</p>
+
+      <h2>5. Contacts</h2>
+
+      <p>
+        5.1. Questions about this Policy can be sent to
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <p>
+        5.2. Website owner: {site.brand}. Telegram:
+        <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>.
+      </p>
+
+      <p class="legal-doc__back"><a href={withBase('/en')}>← Back to home</a></p>
+    </div>
+  </section>
+</Base>

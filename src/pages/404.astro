@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/urls';
+---
+
+<Base title="Страница не найдена — BimContour" noindex alternates={null}>
+  <section class="page">
+    <div class="container" style="text-align: center; padding: 60px 0">
+      <h1>404</h1>
+      <p class="section__lead">Такой страницы нет. Возможно, плагин переехал — каталог ниже.</p>
+      <p><a class="btn btn--primary" href={withBase('/plugins')}>Все плагины</a></p>
+    </div>
+  </section>
+</Base>

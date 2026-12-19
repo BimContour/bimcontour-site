@@ -1,0 +1,78 @@
+---
+import { site } from '../lib/site';
+import { alternateLocalePath, isEnglishPath } from '../lib/lang';
+import { stripBase, withBase } from '../lib/urls';
+
+const sitePath = stripBase(Astro.url.pathname);
+const isEn = isEnglishPath(sitePath);
+const home = withBase(isEn ? '/en' : '/');
+const switchHref = withBase(alternateLocalePath(sitePath));
+
+/**
+ * Навигация одинаковая в обеих локалях: меняются только подписи и адреса
+ * переведённых страниц.
+ */
+const navItems = [
+  { href: isEn ? '/en/plugins' : '/plugins', label: isEn ? 'Plugins' : 'Плагины' },
+  { href: isEn ? '/en/blog' : '/blog', label: isEn ? 'Blog' : 'Блог' },
+  { href: isEn ? '/en/contacts' : '/contacts', label: isEn ? 'Contacts' : 'Контакты' },
+  { href: isEn ? '/en#start' : '/#start', label: isEn ? 'How to start' : 'Как начать' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={home}>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30">
+          <rect width="64" height="64" rx="14" fill="#0d1526"></rect>
+          <path
+            d="M18 44V26l14-8 14 8v18"
+            fill="none"
+            stroke="#2f6bff"
+            stroke-width="4"
+            stroke-linejoin="round"
+            stroke-linecap="round"></path>
+          <path
+            d="M24 44V30l8-4.6 8 4.6v14"
+            fill="none"
+            stroke="#9db6ff"
+            stroke-width="3"
+            stroke-linejoin="round"
+            stroke-linecap="round"></path>
+          <path d="M30 44v-8h4v8" fill="#2f6bff"></path>
+        </svg>
+      </span>
+      {site.brand}
+    </a>
+    <nav class="nav" aria-label={isEn ? 'Main navigation' : 'Основная навигация'}>
+      <a
+        class="nav__lang"
+        href={switchHref}
+        hreflang={isEn ? 'ru' : 'en'}
+        lang={isEn ? 'ru' : 'en'}
+        title={isEn ? 'Russian version' : 'English version'}
+      >
+        {isEn ? 'RU' : 'EN'}
+      </a>
+      {navItems.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+      <a
+        class="btn btn--primary btn--sm nav__cta"
+        href={site.releasesUrl}
+        target="_blank"
+        rel="noopener"
+      >
+        {isEn ? 'Releases' : 'Релизы'}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav__lang {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+</style>

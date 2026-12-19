@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/urls';
+import { legalUpdated, site } from '../../lib/site';
+---
+
+<Base
+  title={`Consent to the Processing of Personal Data — ${site.brand}`}
+  description="Text of the consent to the processing of personal data given when voluntarily contacting the BimContour website owner: data, purposes, term and withdrawal."
+>
+  <section class="page">
+    <div class="container legal-doc">
+      <header class="legal-doc__head">
+        <h1 class="legal-doc__title">
+          Consent to the Processing of Personal Data
+          <span class="legal-doc__subtitle">
+            the text of the consent given when contacting the {site.brand} website
+          </span>
+        </h1>
+        <p class="legal-doc__meta">Version dated {legalUpdated.en}.</p>
+        <p class="legal-doc__meta">
+          This is an English translation for information; in case of any discrepancy the Russian
+          version prevails.
+        </p>
+      </header>
+
+      <p>
+        By sending a message by email, Telegram or phone using the contact details published on the
+        {site.brand} website, I, the data subject, acting freely, of my own will and in my own
+        interest, give consent to the processing of my personal data on the terms set out below.
+      </p>
+
+      <h2>1. Website owner</h2>
+
+      <p>
+        1.1. The owner of the {site.brand} website (hereinafter — the “Owner”) is the person
+        operating the open catalogue of plugins for Autodesk Revit.
+      </p>
+      <p>
+        1.2. Contact details: <a href={`mailto:${site.email}`}>{site.email}</a>, Telegram
+        <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>, phone
+        <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>.
+      </p>
+
+      <h2>2. Personal data covered by the consent</h2>
+
+      <p>2.1. The consent covers the following data that I provide voluntarily:</p>
+      <ul>
+        <li>name or alias;</li>
+        <li>email address, Telegram username or phone number;</li>
+        <li>the content of the message and any attachments provided with it.</li>
+      </ul>
+      <p>
+        2.2. The Website contains no sign-up forms, profiles or other sections that collect data.
+        Consent is given only when I voluntarily get in touch using the public contact details.
+      </p>
+      <p>
+        2.3. The consent does not extend to biometric data or special categories of personal data.
+      </p>
+
+      <h2>3. Purposes of processing</h2>
+
+      <p>3.1. The consent is given for the following purposes:</p>
+      <ul>
+        <li>replying to the message;</li>
+        <li>clarifying a task and preparing a proposal for a custom plugin or partnership;</li>
+        <li>maintaining correspondence about the enquiry.</li>
+      </ul>
+      <p>
+        3.2. The consent does not extend to advertising mailings. Separate consent would be required
+        for them.
+      </p>
+
+      <h2>4. Actions and methods of processing</h2>
+
+      <p>
+        4.1. The consent covers the collection, recording, storage, clarification, extraction, use,
+        deletion and destruction of personal data.
+      </p>
+      <p>
+        4.2. Processing is carried out by automated and non-automated means. Correspondence uses
+        email, Telegram and telephone services; their infrastructure may be located outside the
+        Russian Federation.
+      </p>
+
+      <h2>5. Term and withdrawal of consent</h2>
+
+      <p>
+        5.1. The consent is valid from the moment of the message until the purposes of processing are
+        achieved or until it is withdrawn.
+      </p>
+      <p>
+        5.2. The consent may be withdrawn at any time by sending a letter to
+        <a href={`mailto:${site.email}`}>{site.email}</a> with the subject “Withdrawal of consent to
+        the processing of personal data”. After withdrawal, the data is deleted within 30 calendar
+        days unless the law requires further retention.
+      </p>
+      <p>5.3. Withdrawal of consent does not affect processing carried out on the basis of law.</p>
+
+      <h2>6. Confirmations of the data subject</h2>
+
+      <p>6.1. By sending a message, I confirm that:</p>
+      <ul>
+        <li>I have read the <a href={withBase('/en/privacy')}>personal data processing policy</a> and this consent;</li>
+        <li>I understand the purposes, the composition of the data provided and the consequences of their processing;</li>
+        <li>the data I provide is accurate and belongs to me personally;</li>
+        <li>I have been notified of the right to withdraw consent in accordance with section 5.</li>
+      </ul>
+
+      <h2>7. Contacts</h2>
+
+      <div class="legal-doc__req">
+        <p><strong>Website owner:</strong> {site.brand}</p>
+        <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>
+          <strong>Telegram:</strong> <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+        </p>
+      </div>
+
+      <p class="legal-doc__back"><a href={withBase('/en')}>← Back to home</a></p>
+    </div>
+  </section>
+</Base>

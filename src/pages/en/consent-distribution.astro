@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/urls';
+import { legalUpdated, site } from '../../lib/site';
+---
+
+<Base
+  title={`Consent to the Distribution of Personal Data — ${site.brand}`}
+  description="Terms of a separate consent to the distribution of personal data when a user's material is published on the BimContour website."
+>
+  <section class="page">
+    <div class="container legal-doc">
+      <header class="legal-doc__head">
+        <h1 class="legal-doc__title">
+          Consent to the Distribution of Personal Data
+          <span class="legal-doc__subtitle">
+            a separate consent for publishing user materials on the {site.brand} website
+          </span>
+        </h1>
+        <p class="legal-doc__meta">Version dated {legalUpdated.en}.</p>
+        <p class="legal-doc__meta">
+          This is an English translation for information; in case of any discrepancy the Russian
+          version prevails.
+        </p>
+      </header>
+
+      <p>
+        The Website currently publishes no user materials. This document defines the terms of a
+        separate consent to the distribution of personal data in case such material is published at
+        the author's request.
+      </p>
+
+      <h2>1. Website owner</h2>
+
+      <p>
+        1.1. The owner of the {site.brand} website (hereinafter — the “Owner”) is the person
+        operating the open catalogue of plugins for Autodesk Revit.
+      </p>
+      <p>
+        1.2. Email for enquiries: <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>2. Data to be distributed</h2>
+
+      <p>2.1. With separate consent, the following may be distributed:</p>
+      <ul>
+        <li>the author's name, alias or abbreviated name;</li>
+        <li>the text of the material or an excerpt;</li>
+        <li>the publication date and a link to the material.</li>
+      </ul>
+      <p>
+        2.2. The exact scope of data is specified when consent is obtained and cannot be expanded
+        without new consent.
+      </p>
+
+      <h2>3. Purpose and method of distribution</h2>
+
+      <p>
+        3.1. The purpose is to publish the material on the {site.brand} website and in related
+        sections of the Website.
+      </p>
+      <p>
+        3.2. The published material is available to an unlimited number of persons via the Internet.
+      </p>
+
+      <h2>4. Conditions</h2>
+
+      <p>
+        4.1. This consent is given separately from consent to the processing of personal data and is
+        not a condition of access to the Website.
+      </p>
+      <p>
+        4.2. The Owner may moderate and reject a material but may not change its meaning.
+      </p>
+      <p>4.3. The consent is valid indefinitely until withdrawn.</p>
+
+      <h2>5. Withdrawal</h2>
+
+      <p>
+        5.1. The consent may be withdrawn at any time by sending an email to
+        <a href={`mailto:${site.email}`}>{site.email}</a> with the subject “Withdrawal of
+        distribution consent”.
+      </p>
+      <p>
+        5.2. After withdrawal, the Owner stops distribution and deletes or anonymises the material
+        within 30 days unless the law requires otherwise.
+      </p>
+
+      <h2>6. Confirmation</h2>
+
+      <p>
+        6.1. By submitting material with the consent box ticked, the data subject confirms that the
+        data is accurate, consent is given consciously and voluntarily, and that they have read the
+        <a href={withBase('/en/privacy')}>personal data processing policy</a>.
+      </p>
+
+      <p class="legal-doc__back"><a href={withBase('/en')}>← Home</a></p>
+    </div>
+  </section>
+</Base>

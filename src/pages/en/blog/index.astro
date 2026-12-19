@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { site } from '../../../lib/site';
+import { withBase } from '../../../lib/urls';
+---
+
+<Base
+  title={`Blog — ${site.brand}`}
+  description="BimContour articles about BIM models, classification, specifications, model checks and automation in Autodesk Revit."
+>
+  <section class="page">
+    <div class="container">
+      <div class="page__head">
+        <span class="eyebrow">Blog</span>
+        <h1>Notes on BIM and Revit</h1>
+        <p class="section__lead">
+          Practical breakdowns: preparing a model for review, classification and specifications,
+          completion checks and routine automation.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p class="muted" style="margin: 0">
+          There are no articles yet. The plugin catalogue is already available — start there.
+        </p>
+        <p style="margin: 14px 0 0">
+          <a class="btn btn--ghost" href={withBase('/en/plugins')}>Open the catalogue</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

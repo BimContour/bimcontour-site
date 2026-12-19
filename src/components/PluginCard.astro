@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { categoryShort } from '../data/plugins';
+import { categoriesEn } from '../data/plugins.en';
+import type { PluginContent } from '../lib/content';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  plugin: PluginContent;
+  hrefBase?: string;
+  locale?: 'ru' | 'en';
+  /**
+   * Размер иконки в пикселях. Плашка под иконкой масштабируется пропорционально
+   * (×1,75), а при размере больше 40 px блок «иконка + категория» встаёт в столбец.
+   */
+  iconSize?: number;
+  /**
+   * «Подробнее» в одной строке (каталог): без отдельной строки снизу и
+   * пустого места под описанием.
+   */
+  linkInline?: boolean;
+}
+
+const {
+  plugin,
+  hrefBase = '/plugins',
+  locale = 'ru',
+  iconSize = 24,
+  linkInline = false,
+} = Astro.props;
+const isLargeIcon = iconSize > 40;
+const isEn = locale === 'en';
+const categoryLabel = isEn
+  ? (categoriesEn.find((category) => category.id === plugin.category)?.short ?? plugin.category)
+  : categoryShort(plugin.category);
+const detailsLabel = isEn ? 'Learn more' : 'Подробнее';
+const detailsHref = withBase(`${hrefBase}/${plugin.slug}`);
+---
+
+<li
+  class:list={['plugin-card', { 'plugin-card--icon-lg': isLargeIcon }]}
+  data-category={plugin.category}
+  data-search={`${plugin.name} ${plugin.tagline} ${plugin.description} ${plugin.features.join(' ')}`.toLowerCase()}
+>
+  <div class="plugin-card__top">
+    <span class="plugin-card__icon" style={`--icon-size: ${iconSize}px`}>
+      <Icon name={plugin.icon} size={iconSize} />
+    </span>
+    <span class="plugin-card__badges">
+      <span class="plugin-card__tag">{categoryLabel}</span>
+    </span>
+  </div>
+  <h3>{plugin.name}</h3>
+  <p>{plugin.tagline}</p>
+  {linkInline && (
+    <div class="plugin-card__meta">
+      <a class="plugin-card__link" href={detailsHref}>
+        {detailsLabel}
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  )}
+  {!linkInline && (
+    <a class="plugin-card__link" href={detailsHref}>
+      {detailsLabel}
+      <Icon name="arrow-right" size={16} />
+    </a>
+  )}
+</li>

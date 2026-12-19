@@ -1,0 +1,164 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import PluginCard from '../../../components/PluginCard.astro';
+import { categoriesEn } from '../../../data/plugins.en';
+import { listPluginContents } from '../../../lib/content';
+import { site } from '../../../lib/site';
+
+const plugins = listPluginContents('en');
+
+const faq = [
+  {
+    q: 'How are the plugins distributed?',
+    a: 'The plugins are distributed as open source. Source code and releases are published in the BimContour/bimcontour-plugins repository on GitHub.',
+  },
+  {
+    q: 'Which Revit versions are supported?',
+    a: `The plugins run in Autodesk Revit ${site.revitRange} on Windows 10 and 11. All tools appear on the BimContour tab.`,
+  },
+  {
+    q: 'Do I need to sign up to download the plugins?',
+    a: 'No. This is a static site: there is no sign-up, profile or forms. The releases page opens directly at BimContour/bimcontour-plugins/releases on GitHub.',
+  },
+  {
+    q: 'How do I install BimContour plugins?',
+    a: 'Open the releases page, download a release and follow the instructions included with it. After installation, open Revit — the BimContour tab appears on the ribbon. The “Guide” button in every plugin window opens step-by-step help.',
+  },
+  {
+    q: 'Are the plugins suitable for BIM standards and design review?',
+    a: 'The set covers classification, specifications, parameter completion checks, cost and scope metrics and change control. Reports and check views can be attached to the documentation package.',
+  },
+  {
+    q: 'Where can I find the source code and report a bug?',
+    a: 'Source code, releases and the issue tracker are in the github.com/BimContour/bimcontour-plugins repository. Questions and suggestions can be sent by email or Telegram listed on the contacts page.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'en',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<Base
+  title={`Revit plugins — ${site.brand} catalogue: ${plugins.length} tools`}
+  description={`Open-source BimContour plugins for Autodesk Revit ${site.revitRange}: classification, specifications, model checks, cost metrics and modeling. Source code and releases on GitHub.`}
+>
+  <JsonLd data={faqLd} />
+  <section class="page">
+    <div class="container">
+      <div class="page__head">
+        <span class="eyebrow">Catalogue</span>
+        <h1>Plugins for Revit</h1>
+        <p class="section__lead">
+          {plugins.length} tools that cover the model journey to review. Supported Revit versions:{' '}
+          {site.revitRange}. Source code and releases are in the public GitHub repository.
+        </p>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="catalog-search" for="plugin-search">
+          <Icon name="search" size={18} />
+          <input
+            id="plugin-search"
+            type="search"
+            placeholder="Search: classification, metrics, parameters…"
+            aria-label="Search plugins"
+            autocomplete="off"
+          />
+        </label>
+        <p class="catalog-count" id="plugins-count" aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+          All
+        </button>
+        {categoriesEn.map((category) => (
+          <button class="filter-btn" type="button" data-filter={category.id} aria-pressed="false">
+            {category.label}
+          </button>
+        ))}
+      </div>
+
+      <h2 class="catalog-title">All plugins</h2>
+
+      <ul class="plugins-grid" id="plugins-list">
+        {plugins.map((plugin) => (
+          <PluginCard
+            plugin={plugin}
+            hrefBase="/en/plugins"
+            locale="en"
+            iconSize={120}
+            linkInline
+          />
+        ))}
+      </ul>
+      <p class="catalog-empty" id="plugins-empty" hidden>
+        Nothing found. Try another query or category.
+      </p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions about the Revit plugins</h2>
+        <div class="faq__list">
+          {
+            faq.map((item) => (
+              <details class="faq__item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.plugin-card'));
+  const search = document.getElementById('plugin-search') as HTMLInputElement | null;
+  const count = document.getElementById('plugins-count') as HTMLElement | null;
+  const empty = document.getElementById('plugins-empty') as HTMLElement | null;
+  let category = 'all';
+
+  function applyFilters(): void {
+    const terms = (search?.value ?? '')
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    let visible = 0;
+    cards.forEach((card) => {
+      const categoryOk = category === 'all' || card.dataset.category === category;
+      const text = card.dataset.search ?? '';
+      const queryOk = terms.every((term) => text.includes(term));
+      const show = categoryOk && queryOk;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (count) count.textContent = `${visible} of ${cards.length} plugins`;
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      category = button.dataset.filter ?? 'all';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      applyFilters();
+    });
+  });
+
+  search?.addEventListener('input', applyFilters);
+  if (count) count.textContent = `${cards.length} of ${cards.length} plugins`;
+</script>

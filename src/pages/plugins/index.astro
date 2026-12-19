@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PluginCard from '../../components/PluginCard.astro';
+import { categories } from '../../data/plugins';
+import { listPluginContents } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const plugins = listPluginContents();
+
+// FAQ закрывает информационные запросы и попадает в разметку FAQPage.
+const faq = [
+  {
+    q: 'Как распространяются плагины?',
+    a: 'Плагины распространяются как открытый исходный код. Исходники и релизы опубликованы в репозитории BimContour/bimcontour-plugins на GitHub.',
+  },
+  {
+    q: 'Какие версии Revit поддерживаются?',
+    a: `Плагины работают в Autodesk Revit ${site.revitRange} на Windows 10 и 11. Все инструменты появляются на вкладке BimContour.`,
+  },
+  {
+    q: 'Где скачать плагины?',
+    a: 'Раздел релизов открывается напрямую на странице BimContour/bimcontour-plugins/releases на GitHub. Сайт статический: на нём нет форм и разделов с данными пользователя.',
+  },
+  {
+    q: 'Как установить плагины BimContour?',
+    a: 'Откройте страницу релизов, скачайте релиз и следуйте приложенной к нему инструкции. После установки откройте Revit — на ленте появится вкладка BimContour. В заголовке окна каждого плагина есть кнопка «Инструкция» с пошаговой справкой.',
+  },
+  {
+    q: 'Подходят ли плагины для работы по ГОСТ и защиты в экспертизе?',
+    a: 'Набор закрывает классификацию, спецификации, проверку заполнения параметров, ТЭП и контроль изменений. Отчёты и проверочные виды можно приложить к комплекту документов.',
+  },
+  {
+    q: 'Где посмотреть исходный код и сообщить об ошибке?',
+    a: 'Исходный код, релизы и трекер задач — в репозитории github.com/BimContour/bimcontour-plugins. Предложения и вопросы можно прислать на почту или в Telegram, указанные на странице контактов.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'ru-RU',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<Base
+  title={`Плагины для Revit — каталог ${site.brand}: ${plugins.length} инструментов`}
+  description={`Открытые плагины для Autodesk Revit ${site.revitRange}: классификация, спецификации, проверка модели, ТЭП и моделирование. Исходный код и релизы на GitHub.`}
+>
+  <JsonLd data={faqLd} />
+  <section class="page">
+    <div class="container">
+      <div class="page__head">
+        <span class="eyebrow">Каталог</span>
+        <h1>Плагины для Revit</h1>
+        <p class="section__lead">
+          {plugins.length} инструментов, которые закрывают путь модели до экспертизы. Поддерживаемые
+          версии Revit: {site.revitRange}. Исходный код и релизы — в открытом репозитории на GitHub.
+        </p>
+      </div>
+
+      <div class="catalog-tools">
+        <label class="catalog-search" for="plugin-search">
+          <Icon name="search" size={18} />
+          <input
+            id="plugin-search"
+            type="search"
+            placeholder="Поиск: классификация, ТЭП, параметры…"
+            aria-label="Поиск по плагинам"
+            autocomplete="off"
+          />
+        </label>
+        <p class="catalog-count" id="plugins-count" aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр по категориям">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Все</button>
+        {
+          categories.map((category) => (
+            <button class="filter-btn" type="button" data-filter={category.id} aria-pressed="false">
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <h2 class="catalog-title">Все плагины</h2>
+
+      <ul class="plugins-grid" id="plugins-list">
+        {plugins.map((plugin) => (
+          <PluginCard plugin={plugin} iconSize={120} linkInline />
+        ))}
+      </ul>
+      <p class="catalog-empty" id="plugins-empty" hidden>
+        Ничего не найдено. Попробуйте другой запрос или категорию.
+      </p>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Частые вопросы о плагинах для Revit</h2>
+        <div class="faq__list">
+          {
+            faq.map((item) => (
+              <details class="faq__item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.plugin-card'));
+  const search = document.getElementById('plugin-search') as HTMLInputElement | null;
+  const count = document.getElementById('plugins-count') as HTMLElement | null;
+  const empty = document.getElementById('plugins-empty') as HTMLElement | null;
+  let category = 'all';
+
+  function applyFilters(): void {
+    const terms = (search?.value ?? '')
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    let visible = 0;
+    cards.forEach((card) => {
+      const categoryOk = category === 'all' || card.dataset.category === category;
+      const text = card.dataset.search ?? '';
+      const queryOk = terms.every((term) => text.includes(term));
+      const show = categoryOk && queryOk;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (count) count.textContent = `${visible} из ${cards.length} плагинов`;
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      category = button.dataset.filter ?? 'all';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      applyFilters();
+    });
+  });
+
+  search?.addEventListener('input', applyFilters);
+
+  if (count) count.textContent = `${cards.length} из ${cards.length} плагинов`;
+</script>

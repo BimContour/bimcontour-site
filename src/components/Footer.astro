@@ -1,0 +1,67 @@
+---
+import { site } from '../lib/site';
+import { isEnglishPath } from '../lib/lang';
+import { stripBase, withBase } from '../lib/urls';
+
+const isEn = isEnglishPath(stripBase(Astro.url.pathname));
+const home = withBase(isEn ? '/en' : '/');
+
+// Состав и порядок ссылок одинаковые в обеих локалях.
+const links = [
+  { href: isEn ? '/en/plugins' : '/plugins', label: isEn ? 'Plugins' : 'Плагины' },
+  { href: isEn ? '/en/blog' : '/blog', label: isEn ? 'Blog' : 'Блог' },
+  { href: isEn ? '/en/contacts' : '/contacts', label: isEn ? 'Contacts' : 'Контакты' },
+];
+
+const legalLinks = [
+  { href: isEn ? '/en/privacy' : '/privacy', label: isEn ? 'Privacy policy' : 'Политика ПДн' },
+  { href: isEn ? '/en/cookie' : '/cookie', label: isEn ? 'Cookie policy' : 'Cookie' },
+  { href: isEn ? '/en/consent' : '/consent', label: isEn ? 'Consent' : 'Согласие' },
+  {
+    href: isEn ? '/en/consent-distribution' : '/consent-distribution',
+    label: isEn ? 'Distribution consent' : 'Распространение ПДн',
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <a class="brand" href={home}>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="22" height="22">
+            <rect width="64" height="64" rx="14" fill="#0d1526"></rect>
+            <path
+              d="M18 44V26l14-8 14 8v18"
+              fill="none"
+              stroke="#2f6bff"
+              stroke-width="4"
+              stroke-linejoin="round"
+              stroke-linecap="round"></path>
+          </svg>
+        </span>
+        {site.brand}
+      </a>
+      <p class="legal-note">
+        {isEn
+          ? 'Open-source plugins for Autodesk Revit. Source code and releases are on GitHub.'
+          : 'Плагины для Autodesk Revit с открытым исходным кодом. Исходники и релизы — на GitHub.'}
+      </p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        {links.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
+        <a href={withBase(isEn ? '/en#start' : '/#start')}>{isEn ? 'How to start' : 'Как начать'}</a>
+        <a href={site.releasesUrl} target="_blank" rel="noopener"
+          >{isEn ? 'Releases' : 'Релизы'}</a
+        >
+      </div>
+      <div class="site-footer__links" style="margin-top: 10px; font-size: 0.82rem">
+        {legalLinks.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
+      </div>
+    </div>
+  </div>
+  <div class="container" style="margin-top: 18px">
+    © 2026 {site.brand}
+  </div>
+</footer>

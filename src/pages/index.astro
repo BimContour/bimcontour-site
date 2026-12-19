@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PluginCard from '../components/PluginCard.astro';
+import { listPluginContents } from '../lib/content';
+import { bio, site } from '../lib/site';
+import { withBase } from '../lib/urls';
+
+const plugins = listPluginContents();
+
+const values = [
+  {
+    icon: 'cube',
+    title: 'Один набор',
+    text: 'Плагины живут на вкладке BimContour в Revit; исходный код и релизы открыты на GitHub.',
+  },
+  {
+    icon: 'layers',
+    title: 'Под ваши стандарты',
+    text: 'Имена параметров, таблицы классификатора и правила настраиваются под стандарт бюро.',
+  },
+  {
+    icon: 'shield',
+    title: 'Проверяемые результаты',
+    text: 'Отчёты, проверочные следы и виды проверки — цифру можно показать коллеге и эксперту.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Открытый исходный код',
+    text: 'Исходники и релизы — в репозитории BimContour/bimcontour-plugins на GitHub. Скачивание свободное.',
+  },
+];
+---
+
+<Base
+  title={`BimContour — плагины для Revit: ${plugins.length} инструментов`}
+  description={`Открытый набор плагинов для Autodesk Revit ${site.revitRange}: классификатор, спецификации, проверка модели, ТЭП. Исходный код и релизы на GitHub.`}
+>
+  <section class="hero">
+    <div class="container hero__inner">
+      <span class="hero__eyebrow">
+        Revit {site.revitRange} · {plugins.length} плагинов · открытый исходный код
+      </span>
+      <h1>Плагины для Revit, которые доводят BIM-модель до экспертизы</h1>
+      <p class="hero__lead">
+        BimContour — открытый набор инструментов для Autodesk Revit: коды классификатора,
+        спецификации, проверка заполнения, ТЭП и контроль изменений. Исходный код и релизы — в
+        репозитории на GitHub.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={site.releasesUrl} target="_blank" rel="noopener">
+          <Icon name="download" size={18} /> Скачать релиз
+        </a>
+        <a class="btn btn--ghost" href={withBase('/plugins')}>
+          Смотреть плагины <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">{plugins.length}</div>
+          <div class="stat__label">плагинов в каталоге</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">{site.revitRange}</div>
+          <div class="stat__label">поддерживаемые версии Revit</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">GitHub</div>
+          <div class="stat__label">исходный код и релизы</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Зачем это</span>
+        <h2>Меньше рутины, больше проверяемых результатов</h2>
+        <p class="section__lead">
+          Набор закрывает путь модели от первого параметра до защиты в экспертизе: заполнение
+          данных, классификация, спецификации, поиск ошибок и контроль изменений.
+        </p>
+      </div>
+      <div class="value-grid">
+        {
+          values.map((value) => (
+            <article class="value">
+              <span class="value__icon">
+                <Icon name={value.icon} size={22} />
+              </span>
+              <h3>{value.title}</h3>
+              <p>{value.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="plugins">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Каталог</span>
+        <h2>Плагины BimContour</h2>
+        <p class="section__lead">
+          {plugins.length} инструментов для Revit. У каждого — своя страница с описанием того, что
+          он решает и как применяется.
+        </p>
+      </div>
+      <ul class="plugins-grid">
+        {plugins.map((plugin) => <PluginCard plugin={plugin} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Как начать</span>
+        <h2>Три шага до работы в Revit</h2>
+        <p class="section__lead">Без ожидания: скачали, установили, пробуете.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Скачайте релиз</h3>
+          <p>
+            Последний релиз и исходный код — на GitHub. Учётная запись на сайте не нужна.
+          </p>
+        </li>
+        <li class="step">
+          <h3>Установите плагины</h3>
+          <p>Плагины появятся на вкладке BimContour в Revit. Инструкция есть внутри каждого окна.</p>
+        </li>
+        <li class="step">
+          <h3>Проверьте на своей модели</h3>
+          <p>
+            Прогоните плагин на реальном проекте. Результаты проверяйте перед использованием в
+            проектной документации и сохраняйте резервные копии модели.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="about">
+    <div class="container about-split">
+      <div>
+        <span class="eyebrow">О проекте</span>
+        <h2>BimContour — открытый набор плагинов для Revit</h2>
+        <p class="section__lead">{bio}</p>
+        <p class="section__lead">
+          Набор покрывает типовые задачи проектирования: классификация по кодам, подготовка
+          спецификаций, проверка модели перед экспертизой и контроль изменений между версиями.
+        </p>
+        <p>
+          <a class="btn btn--ghost" href={withBase('/contacts')}>
+            О проекте <Icon name="arrow-right" size={18} />
+          </a>
+        </p>
+      </div>
+      <aside class="about-card">
+        <h3>Контакты</h3>
+        <p class="muted" style="margin-bottom: 16px">
+          Демонстрационные контакты проекта.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <Icon name="email" size={18} />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <Icon name="telegram" size={18} />
+            <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>
+          </li>
+          <li>
+            <Icon name="phone" size={18} />
+            <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="text-align: center">
+      <h2 style="margin-bottom: 10px">Попробуйте набор на своей модели</h2>
+      <p class="section__lead" style="margin-bottom: 24px">
+        Скачайте релиз на GitHub и установите плагины. Исходный код открыт.
+      </p>
+      <a class="btn btn--primary" href={site.releasesUrl} target="_blank" rel="noopener">
+        <Icon name="download" size={18} /> Открыть релизы
+      </a>
+    </div>
+  </section>
+</Base>

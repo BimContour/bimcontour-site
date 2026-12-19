@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+import { withBase } from '../../lib/urls';
+---
+
+<Base
+  title={`Блог о BIM и Revit — ${site.brand}`}
+  description="Статьи BimContour о BIM-моделях, классификации, спецификациях, проверке моделей и автоматизации в Autodesk Revit."
+>
+  <section class="page">
+    <div class="container">
+      <div class="page__head">
+        <span class="eyebrow">Блог</span>
+        <h1>Заметки о BIM и Revit</h1>
+        <p class="section__lead">
+          Практические разборы: как готовить модель к экспертизе, вести классификацию и
+          спецификации, проверять заполнение и автоматизировать рутину.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p class="muted" style="margin: 0">
+          Статей пока нет. Каталог плагинов уже доступен — начните с него.
+        </p>
+        <p style="margin: 14px 0 0">
+          <a class="btn btn--ghost" href={withBase('/plugins')}>Открыть каталог</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .blog-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .blog-card h2 {
+      font-size: 1.18rem;
+      margin: 0;
+    }
+
+    .blog-card p {
+      margin: 0;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .blog-card__meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .blog-card__link {
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+  </style>
+</Base>

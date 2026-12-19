@@ -1,0 +1,193 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import { plugins } from '../../../data/plugins';
+import { categoriesEn } from '../../../data/plugins.en';
+import { getPluginContent, listPluginContents } from '../../../lib/content';
+import { getPluginShot } from '../../../lib/shots';
+import { site } from '../../../lib/site';
+import { absoluteUrl, withBase } from '../../../lib/urls';
+
+export function getStaticPaths() {
+  return plugins.map((plugin) => ({ params: { slug: plugin.slug } }));
+}
+
+const slug = Astro.params.slug ?? '';
+const plugin = getPluginContent(slug, 'en');
+if (!plugin) throw new Error(`Unknown plugin: ${slug}`);
+
+const allPlugins = listPluginContents('en');
+const siblings = allPlugins.filter(
+  (item) => item.category === plugin.category && item.slug !== plugin.slug,
+);
+const category = categoriesEn.find((item) => item.id === plugin.category)?.short ?? plugin.category;
+const shot = getPluginShot(plugin.slug);
+
+const origin = Astro.site ?? new URL('https://bimcontour.github.io');
+const pluginUrl = absoluteUrl(`/en/plugins/${plugin.slug}`, origin);
+const ogImage = shot ? absoluteUrl(shot.src, origin) : undefined;
+
+const pluginLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: plugin.name,
+  description: plugin.description,
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'BIM',
+  operatingSystem: 'Windows 10/11',
+  url: pluginUrl,
+  downloadUrl: site.releasesUrl,
+  inLanguage: 'en',
+  ...(ogImage ? { screenshot: ogImage, image: ogImage } : {}),
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/en', origin) },
+    { '@type': 'ListItem', position: 2, name: 'Plugins', item: absoluteUrl('/en/plugins', origin) },
+    { '@type': 'ListItem', position: 3, name: plugin.name, item: pluginUrl },
+  ],
+};
+---
+
+<Base
+  title={`${plugin.name} — Revit plugin | ${site.brand}`}
+  description={plugin.description}
+  image={ogImage}
+>
+  <JsonLd data={[pluginLd, breadcrumbLd]} />
+  <section class="page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <a href={withBase('/en')}>Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('/en/plugins')}>Plugins</a>
+        <span aria-hidden="true">/</span>
+        <span>{plugin.name}</span>
+      </nav>
+
+      <div class="plugin-hero">
+        <span class="plugin-hero__icon">
+          <Icon name={plugin.icon} size={34} />
+        </span>
+        <div>
+          <h1>{plugin.name}</h1>
+          <p class="plugin-lead">{plugin.tagline}</p>
+          <div class="meta-row">
+            <span class="chip">{category}</span>
+            <span class="chip">Revit {site.revitRange}</span>
+            <span class="chip chip--ok">Open source</span>
+          </div>
+        </div>
+      </div>
+
+      {
+        shot ? (
+          <figure class="shot">
+            <img
+              src={shot.src}
+              width={shot.width}
+              height={shot.height}
+              alt={`${plugin.name} in Revit`}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{plugin.name} in Revit</figcaption>
+          </figure>
+        ) : (
+          <div class="shot shot--empty">
+            <Icon name={plugin.icon} size={30} />
+            <p>Demo plugin interface</p>
+            <p class="muted">Neutral mockup without project data</p>
+          </div>
+        )
+      }
+
+      <div class="detail-grid" style="margin-top: 44px">
+        <div class="prose">
+          <h2 style="margin-top: 0">What it solves</h2>
+          <p>{plugin.description}</p>
+
+          <h2>How it is used</h2>
+          <ul class="feature-list">
+            {
+              plugin.features.map((feature) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>{feature}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <h2>Getting started</h2>
+          <ol>
+            {plugin.steps.map((step) => <li>{step}</li>)}
+          </ol>
+
+          <h2>Compatibility</h2>
+          <p>Autodesk Revit {site.revitRange}; {plugin.requirements}.</p>
+          <p class="muted">
+            Plugin results are for reference: verify them before using them in project documentation
+            and keep backups of your model.
+          </p>
+
+          {
+            plugin.changelog && (
+              <>
+                <h2>Versions and changes</h2>
+                <p style="white-space: pre-line">{plugin.changelog}</p>
+              </>
+            )
+          }
+
+          {
+            siblings.length > 0 && (
+              <>
+                <h2>More plugins in this category</h2>
+                <ul>
+                  {siblings.map((item) => (
+                    <li>
+                      <a href={withBase(`/en/plugins/${item.slug}`)}>{item.name}</a> —{' '}
+                      {item.tagline.toLowerCase()}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+
+        <aside class="aside-card">
+          <div class="stat__value" style="font-size: 1.25rem">Open source</div>
+          <p class="muted" style="margin: 4px 0 18px">
+            The plugin source and releases are in the BimContour/bimcontour-plugins repository on
+            GitHub. No sign-up on this site is needed.
+          </p>
+          <a
+            class="btn btn--primary"
+            href={site.releasesUrl}
+            target="_blank"
+            rel="noopener"
+            style="width: 100%"
+          >
+            <Icon name="download" size={18} /> Download a release
+          </a>
+          <p class="muted" style="margin: 14px 0 0; font-size: 0.86rem">
+            A question about the plugin or a custom task?<br />
+            <a href={`mailto:${site.email}`}>{site.email}</a> · <a
+              href={site.telegramUrl}
+              rel="noopener">{site.telegram}</a>
+          </p>
+          <hr style="border: 0; border-top: 1px solid var(--line); margin: 18px 0" />
+          <p style="margin: 0; font-size: 0.86rem">
+            <a href={withBase('/en/plugins')}>← All plugins</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

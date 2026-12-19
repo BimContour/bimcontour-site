@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../lib/site';
+---
+
+<Base
+  title={`About — ${site.brand}`}
+  description="Open-source BimContour plugins for Autodesk Revit."
+>
+  <section class="page">
+    <div class="container">
+      <div class="page__head">
+        <span class="eyebrow">About</span>
+        <h1>An open-source Revit plugin suite</h1>
+        <p class="section__lead">
+          Demo catalog. Source code and releases are on GitHub.
+        </p>
+      </div>
+
+      <div class="prose" style="max-width: 820px; margin-bottom: 34px">
+        <p>
+          BimContour is an open-source collection of Revit plugins for BIM workflows: classifier
+          codes, specifications, model completion checks, cost metrics and change control.
+        </p>
+        <p>
+          The tools automate routine work while keeping the result visible and verifiable —
+          reports, audit trails and check views stay in the model or in the plugin window.
+        </p>
+        <h2>Open source</h2>
+        <p>
+          The plugin source code and releases are published in the
+          <a href={site.pluginsRepoUrl} target="_blank" rel="noopener">BimContour/bimcontour-plugins</a
+          > repository on GitHub.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <aside class="about-card">
+          <h3>Contacts</h3>
+          <ul class="contact-list">
+            <li>
+              <Icon name="email" size={18} />
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
+              <Icon name="telegram" size={18} />
+              <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>
+            </li>
+            <li>
+              <Icon name="phone" size={18} />
+              <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+            </li>
+            <li>
+              <Icon name="clock" size={18} />
+              <span>{site.city}</span>
+            </li>
+          </ul>
+          <p class="muted" style="margin: 14px 0 0; font-size: 0.86rem">
+            Demo contact details. Replace them with your own before publishing.
+          </p>
+        </aside>
+
+        <div class="panel">
+          <h2 style="margin-top: 0">Where to download the plugins</h2>
+          <p class="muted" style="margin-top: 0">
+            This site is static: there are no forms, sign-up or profiles here. The plugins and their
+            source code are available on GitHub without signing up.
+          </p>
+          <div class="form-actions" style="justify-content: flex-start">
+            <a class="btn btn--primary" href={site.releasesUrl} target="_blank" rel="noopener">
+              <Icon name="download" size={18} /> Open releases
+            </a>
+            <a class="btn btn--ghost" href={site.pluginsRepoUrl} target="_blank" rel="noopener">
+              Source code
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

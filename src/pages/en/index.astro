@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PluginCard from '../../components/PluginCard.astro';
+import { listPluginContents } from '../../lib/content';
+import { site } from '../../lib/site';
+import { withBase } from '../../lib/urls';
+
+const plugins = listPluginContents('en');
+
+const values = [
+  {
+    icon: 'cube',
+    title: 'One suite',
+    text: 'The plugins live on the BimContour tab in Revit; the source code and releases are open on GitHub.',
+  },
+  {
+    icon: 'layers',
+    title: 'Your standards',
+    text: 'Parameter names, classifier tables and rules are configured to your studio standard.',
+  },
+  {
+    icon: 'shield',
+    title: 'Auditable results',
+    text: 'Reports, audit trails and check views — every figure can be shown to a colleague or reviewer.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Open source',
+    text: 'Source code and releases are in the BimContour/bimcontour-plugins repository on GitHub. No sign-up required.',
+  },
+];
+---
+
+<Base
+  title={`BimContour — Revit plugins: ${plugins.length} open-source BIM tools`}
+  description={`Open-source plugins for Autodesk Revit ${site.revitRange}: classifier codes, specifications, model checks, cost metrics. Source code and releases on GitHub.`}
+>
+  <section class="hero">
+    <div class="container hero__inner">
+      <span class="hero__eyebrow">
+        Revit {site.revitRange} · {plugins.length} plugins · open source
+      </span>
+      <h1>Plugins for Revit that take a BIM model to review-ready</h1>
+      <p class="hero__lead">
+        BimContour is an open-source set of tools for Autodesk Revit: classifier codes,
+        specifications, completion checks, cost and scope metrics and change control. Source code
+        and releases are on GitHub.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={site.releasesUrl} target="_blank" rel="noopener">
+          <Icon name="download" size={18} /> Download a release
+        </a>
+        <a class="btn btn--ghost" href={withBase('/en/plugins')}>
+          Browse plugins <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">{plugins.length}</div>
+          <div class="stat__label">plugins in the catalogue</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">{site.revitRange}</div>
+          <div class="stat__label">supported Revit versions</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">GitHub</div>
+          <div class="stat__label">source code and releases</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Why it matters</span>
+        <h2>Less routine, more verifiable results</h2>
+        <p class="section__lead">
+          The suite covers the model journey from the first parameter to review: data filling,
+          classification, specifications, error finding and change control.
+        </p>
+      </div>
+      <div class="value-grid">
+        {
+          values.map((value) => (
+            <article class="value">
+              <span class="value__icon">
+                <Icon name={value.icon} size={22} />
+              </span>
+              <h3>{value.title}</h3>
+              <p>{value.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="plugins">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Catalogue</span>
+        <h2>BimContour plugins</h2>
+        <p class="section__lead">
+          {plugins.length} tools for Revit. Each has its own page describing what it solves and how
+          it is used.
+        </p>
+      </div>
+      <ul class="plugins-grid">
+        {plugins.map((plugin) => (
+          <PluginCard plugin={plugin} hrefBase="/en/plugins" locale="en" />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">How to start</span>
+        <h2>Three steps to working in Revit</h2>
+        <p class="section__lead">No sign-up or waiting: download, install, try it.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Download a release</h3>
+          <p>Releases and source code are on GitHub. No sign-up on this site is needed.</p>
+        </li>
+        <li class="step">
+          <h3>Install the plugins</h3>
+          <p>The plugins appear on the BimContour tab in Revit. Every window has a guide.</p>
+        </li>
+        <li class="step">
+          <h3>Try it on your model</h3>
+          <p>
+            Run a plugin on a real project. Verify the results before using them in project
+            documentation and keep backups of your model.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="about">
+    <div class="container about-split">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>BimContour is an open-source Revit plugin suite</h2>
+        <p class="section__lead">
+          Open-source tools for BIM workflows: classification, specifications and model checks.
+        </p>
+        <p class="section__lead">
+          The tools cover routine design tasks: code classification, specifications, model checks
+          before review and change control between versions.
+        </p>
+        <p>
+          <a class="btn btn--ghost" href={withBase('/en/contacts')}>
+            About the project <Icon name="arrow-right" size={18} />
+          </a>
+        </p>
+      </div>
+      <aside class="about-card">
+        <h3>Contacts</h3>
+        <p class="muted" style="margin-bottom: 16px">
+          Demo contacts for this project.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <Icon name="email" size={18} />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <Icon name="telegram" size={18} />
+            <a href={site.telegramUrl} rel="noopener">{site.telegram}</a>
+          </li>
+          <li>
+            <Icon name="phone" size={18} />
+            <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="text-align: center">
+      <h2 style="margin-bottom: 10px">Try the suite on your own model</h2>
+      <p class="section__lead" style="margin-bottom: 24px">
+        Download a release on GitHub and install the plugins. The source code is open.
+      </p>
+      <a class="btn btn--primary" href={site.releasesUrl} target="_blank" rel="noopener">
+        <Icon name="download" size={18} /> Open releases
+      </a>
+    </div>
+  </section>
+</Base>

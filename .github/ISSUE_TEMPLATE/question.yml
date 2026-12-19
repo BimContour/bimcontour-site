@@ -1,0 +1,38 @@
+name: Question
+description: Ask a question about the BimContour catalogue site.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please write in English and include enough context to understand the question. Remove customer and project data.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or route
+      placeholder: "/plugins/ or /en/plugins/"
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What is unclear or missing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add sanitized screenshots, links, or details that help explain the question.
+      render: text
+
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Data hygiene
+      options:
+        - label: I removed customer and project data, private screenshots, secrets, and personal information from this question.
+          required: true

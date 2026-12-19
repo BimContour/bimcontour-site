@@ -97,6 +97,15 @@ CI uses a frozen lockfile.
 - [BimContour/bimcontour-plugins](https://github.com/BimContour/bimcontour-plugins) — plugin source
   code and releases. The site's download actions point to the plugin repository's releases.
 
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
+
+The repository maintains its documentation in English.
+The site interface supports Russian and English.
+
 ## License
 
 [MIT](LICENSE) © 2026 BimContour

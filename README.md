@@ -6,7 +6,7 @@ Public static website for the BimContour open-source plugins for Autodesk Revit:
 The site is a purely static Astro build. It presents the RU and EN plugin catalogue, plugin pages,
 the developer-founder contacts, an empty blog shell, and generic legal pages. The plugin catalogue,
 releases and download link all lead to the
-[BimContour/bimcontour-plugins](https://github.com/BimContour/bimcontour-plugins) repository on
+[BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) repository on
 GitHub. The site has no backend, no user data and no runtime data directory.
 
 ## Structure
@@ -94,7 +94,7 @@ CI uses a frozen lockfile.
 
 ## Related repositories
 
-- [BimContour/bimcontour-plugins](https://github.com/BimContour/bimcontour-plugins) — plugin source
+- [BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) — plugin source
   code and releases. The site's download actions point to the plugin repository's releases.
 
 ## Community

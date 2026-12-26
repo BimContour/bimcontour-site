@@ -12,11 +12,11 @@
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
-    "astro": "^7.4.13"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   }
 }

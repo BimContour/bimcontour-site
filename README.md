@@ -1,13 +1,19 @@
-# BimContour — static plugin catalogue
+# BimContour — static plugin catalogue (retired)
 
-Public static website for the BimContour open-source plugins for Autodesk Revit:
-<https://bimcontour.github.io/bimcontour-site/>.
+> **Retired.** This standalone catalogue is no longer deployed. The maintained project page is
+> [BimContour Revit Plugins](https://bimcontour.github.io/en/projects/bimcontour-revit-plugins/) in
+> the BimContour organization portal, also available
+> [in Russian](https://bimcontour.github.io/projects/bimcontour-revit-plugins/). The portal serves
+> the old `/bimcontour-site/` and `/bimcontour-site/en/` addresses as compatibility aliases in its
+> shared template.
 
-The site is a purely static Astro build. It presents the RU and EN plugin catalogue, plugin pages,
-the developer-founder contacts, an empty blog shell, and generic legal pages. The plugin catalogue,
-releases and download link all lead to the
-[BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) repository on
-GitHub. The site has no backend, no user data and no runtime data directory.
+This repository is kept for source history only. Its historical Astro build presents the RU and EN
+plugin catalogue, plugin pages, the developer-founder contacts, an empty blog shell, and generic
+legal pages. The historical data and download actions refer to the former
+`BimContour/bimcontour-plugins` repository. The maintained source and releases are in
+[BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) and
+are described on the portal project page. The old site has no backend, no user data and no runtime
+data directory.
 
 ## Structure
 
@@ -62,40 +68,37 @@ make build
 make preview
 ```
 
-The site is configured for a project page:
+The historical site is still configured for a GitHub project page:
 
 ```js
 site: 'https://bimcontour.github.io',
 base: '/bimcontour-site/',
 ```
 
-Write internal links as site-relative paths (`/plugins`) and pass them through `withBase()` from
-`src/lib/urls.ts`. This keeps navigation, assets, canonical URLs, hreflang links and the sitemap
-working under the `/bimcontour-site/` prefix.
+The historical build's internal links use paths relative to the site root (`/plugins`) passed
+through `withBase()` from `src/lib/urls.ts`. This produced its navigation, assets, canonical URLs,
+hreflang links and sitemap under the `/bimcontour-site/` prefix. That prefix now belongs to the
+organization portal's compatibility pages, not to this application.
 
-## GitHub Pages deployment
+## Deployment status
 
-Deployment is defined in `.github/workflows/pages.yml`:
+GitHub Pages is disabled for this repository and the standalone Pages deployment workflow has been
+removed. Do not publish this Astro build again: its generated HTML and assets would replace the
+shared portal template at the compatibility addresses. The canonical project page is built and
+deployed from [BimContour/bimcontour.github.io](https://github.com/BimContour/bimcontour.github.io).
 
-- installs pnpm and Node.js 24;
-- installs dependencies with `--frozen-lockfile`;
-- runs `pnpm check` and `pnpm build`;
-- deploys `dist/` with `actions/configure-pages`, `actions/upload-pages-artifact` and
-  `actions/deploy-pages`.
-
-In the GitHub repository settings, set **Pages → Source** to **GitHub Actions**. Pushes to `main`
-and manual workflow runs publish the site. No custom domain is configured. The sitemap is generated
-at `/bimcontour-site/sitemap.xml`, and `public/.nojekyll` keeps underscore assets available.
-
-`.github/workflows/ci.yml` runs the same type check and build on pushes and pull requests.
+`.github/workflows/ci.yml` remains to type-check and build the historical source on pushes and pull
+requests. A successful CI build does not publish it.
 
 If dependencies change, update `pnpm-lock.yaml` with `corepack pnpm install` and commit the result;
 CI uses a frozen lockfile.
 
 ## Related repositories
 
-- [BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) — plugin source
-  code and releases. The site's download actions point to the plugin repository's releases.
+- [BimContour/bimcontour-revit-plugins](https://github.com/BimContour/bimcontour-revit-plugins) —
+  maintained plugin source code and releases.
+- [BimContour/bimcontour.github.io](https://github.com/BimContour/bimcontour.github.io) — the
+  organization portal that now owns the public project page and its shared design.
 
 ## Community
 

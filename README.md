@@ -1,11 +1,13 @@
 # BimContour — static plugin catalogue (retired)
 
-> **Retired.** This standalone catalogue is no longer deployed. The maintained project page is
-> [BimContour Revit Plugins](https://bimcontour.github.io/en/projects/bimcontour-revit-plugins/) in
-> the BimContour organization portal, also available
-> [in Russian](https://bimcontour.github.io/projects/bimcontour-revit-plugins/). The portal serves
-> the old `/bimcontour-site/` and `/bimcontour-site/en/` addresses as compatibility aliases in its
-> shared template.
+> **Retired.** This standalone catalogue is no longer deployed. The maintained
+> [BimContour Revit Plugins catalogue](https://bimcontour.github.io/en/projects/bimcontour-revit-plugins/#catalogue)
+> is part of the BimContour organization portal, also available
+> [in Russian](https://bimcontour.github.io/projects/bimcontour-revit-plugins/#catalogue). Each
+> plugin has a dedicated page in the shared portal template with its description and complete
+> **Инструкция** guide. The portal serves the old `/bimcontour-site/` addresses, including the
+> former `/plugins/` listings and individual plugin URLs, as compatibility aliases of the current
+> catalogue.
 
 This repository is kept for source history only. Its historical Astro build presents the RU and EN
 plugin catalogue, plugin pages, the developer-founder contacts, an empty blog shell, and generic
